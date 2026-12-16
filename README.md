@@ -120,19 +120,6 @@ ai_infra_monitoring/
 └── README.md                # This file
 ```
 
-## Interview Talking Points
-
-### "Explain the anomaly detection approach"
-> "I used a **sliding window** (last 20 readings) with **statistical thresholding** — flagging readings beyond `mean + 2 standard deviations`. This runs in O(1) time per ingestion using `deque` for the window and a hash map for per-server state. It's production-ready for streaming metrics and easily tunable."
-
-### "Why FastAPI + MongoDB?"
-> "FastAPI gives async I/O, automatic OpenAPI docs, and Pydantic validation — perfect for high-throughput metric ingestion. MongoDB handles time-series data naturally with flexible schema and built-in TTL indexes for data retention."
-
-### "How would you scale this?"
-> "For horizontal scaling: add Redis for distributed sliding windows, use MongoDB sharding by `server_id`, deploy API behind a load balancer, and consider a message queue (Kafka/RabbitMQ) for ingestion buffering."
-
-### "What's the tradeoff of your anomaly threshold?"
-> "`2σ` catches ~2.5% of readings as anomalies under normal distribution — good for alerting without too much noise. In production I'd tune `ANOMALY_SIGMA` per server type using historical data, and add seasonal baselines."
 
 ## Deployment Notes
 
